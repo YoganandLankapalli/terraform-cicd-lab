@@ -1,0 +1,31 @@
+
+name: Daily Commit Automation
+
+on:
+  schedule:
+    - cron: '30 15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  auto-commit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate daily update
+        run: |
+          echo "Daily automation: $(date -u)" >> activity.log
+
+      - name: Commit and push
+        run: |
+          git config user.name "YoganandLankapalli"
+          git config user.email "npng2027@gmail.com"
+
+          git add activity.log
+          git commit -m "chore: automated daily update"
+          git push
